@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: wildlife-expansion-build
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
