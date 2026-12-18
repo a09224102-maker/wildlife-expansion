@@ -30,7 +30,7 @@ public final class WildlifeItems {
         return Registry.register(
                 BuiltInRegistries.ITEM,
                 id,
-                new SpawnEggItem(new Item.Properties().setId(key).spawns(type))
+                new SpawnEggItem(new Item.Properties().setId(key).spawnEgg(type))
         );
     }
 
