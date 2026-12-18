@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "wildlife",
+  "version": "${version}",
+  "name": "Wildlife Expansion",
+  "description": "A small ecosystem expansion with insects, decomposers, nests, and spreading slime mold.",
+  "authors": ["Wildlife Expansion"],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.wildlife.WildlifeMod"],
+    "client": ["dev.wildlife.client.WildlifeClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": ">=0.166.0+26.3"
+  }
+}
