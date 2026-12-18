@@ -1,0 +1,23 @@
+{
+  "block.wildlife.slime_mold": "Slime Mold",
+  "block.wildlife.ant_hill": "Ant Hill",
+  "block.wildlife.termite_mound": "Termite Mound",
+  "entity.wildlife.ant": "Ant",
+  "entity.wildlife.termite": "Termite",
+  "entity.wildlife.orchid_mantis": "Orchid Mantis",
+  "entity.wildlife.giraffe_weevil": "Giraffe Weevil",
+  "entity.wildlife.glasswing_butterfly": "Glasswing Butterfly",
+  "entity.wildlife.firefly": "Firefly",
+  "entity.wildlife.ladybug": "Ladybug",
+  "entity.wildlife.earthworm": "Earthworm",
+  "entity.wildlife.snail": "Snail",
+  "item.wildlife.ant_spawn_egg": "Ant Spawn Egg",
+  "item.wildlife.termite_spawn_egg": "Termite Spawn Egg",
+  "item.wildlife.orchid_mantis_spawn_egg": "Orchid Mantis Spawn Egg",
+  "item.wildlife.giraffe_weevil_spawn_egg": "Giraffe Weevil Spawn Egg",
+  "item.wildlife.glasswing_butterfly_spawn_egg": "Glasswing Butterfly Spawn Egg",
+  "item.wildlife.firefly_spawn_egg": "Firefly Spawn Egg",
+  "item.wildlife.ladybug_spawn_egg": "Ladybug Spawn Egg",
+  "item.wildlife.earthworm_spawn_egg": "Earthworm Spawn Egg",
+  "item.wildlife.snail_spawn_egg": "Snail Spawn Egg"
+}
