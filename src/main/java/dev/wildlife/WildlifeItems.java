@@ -1,5 +1,7 @@
 package dev.wildlife;
 
+import java.util.ArrayList;
+import java.util.List;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -20,31 +22,29 @@ public final class WildlifeItems {
     public static final Item LADYBUG_SPAWN_EGG = egg("ladybug_spawn_egg", WildlifeEntities.LADYBUG);
     public static final Item EARTHWORM_SPAWN_EGG = egg("earthworm_spawn_egg", WildlifeEntities.EARTHWORM);
     public static final Item SNAIL_SPAWN_EGG = egg("snail_spawn_egg", WildlifeEntities.SNAIL);
+    public static final List<Item> EXTRA_EGGS = new ArrayList<>();
 
-    private WildlifeItems() {
-    }
+    private WildlifeItems() {}
 
     private static Item egg(String name, EntityType<?> type) {
         var id = WildlifeMod.id(name);
         var key = ResourceKey.create(Registries.ITEM, id);
-        return Registry.register(
-                BuiltInRegistries.ITEM,
-                id,
-                new SpawnEggItem(new Item.Properties().setId(key).spawnEgg(type))
-        );
+        return Registry.register(BuiltInRegistries.ITEM, id,
+                new SpawnEggItem(new Item.Properties().setId(key).spawnEgg(type)));
     }
 
     public static void register() {
+        for (int i = 0; i < WildlifeSpecies.ALL.size(); i++) {
+            WildlifeSpecies.Species species = WildlifeSpecies.ALL.get(i);
+            EXTRA_EGGS.add(egg(species.id() + "_spawn_egg", WildlifeEntities.EXTRA_TYPES.get(i)));
+        }
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(output -> {
-            output.accept(ANT_SPAWN_EGG);
-            output.accept(TERMITE_SPAWN_EGG);
-            output.accept(ORCHID_MANTIS_SPAWN_EGG);
-            output.accept(GIRAFFE_WEEVIL_SPAWN_EGG);
-            output.accept(GLASSWING_BUTTERFLY_SPAWN_EGG);
-            output.accept(FIREFLY_SPAWN_EGG);
-            output.accept(LADYBUG_SPAWN_EGG);
-            output.accept(EARTHWORM_SPAWN_EGG);
+            output.accept(ANT_SPAWN_EGG); output.accept(TERMITE_SPAWN_EGG);
+            output.accept(ORCHID_MANTIS_SPAWN_EGG); output.accept(GIRAFFE_WEEVIL_SPAWN_EGG);
+            output.accept(GLASSWING_BUTTERFLY_SPAWN_EGG); output.accept(FIREFLY_SPAWN_EGG);
+            output.accept(LADYBUG_SPAWN_EGG); output.accept(EARTHWORM_SPAWN_EGG);
             output.accept(SNAIL_SPAWN_EGG);
+            EXTRA_EGGS.forEach(output::accept);
         });
     }
 }
